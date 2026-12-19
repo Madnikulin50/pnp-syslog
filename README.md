@@ -26,3 +26,11 @@ docker run --rm -v /var/log/journal:/var/log/journal:ro \
 ## Релиз
 
 Пуш тега `vX.Y.Z` → GitHub Actions собирает образ (cargo-этап внутри Dockerfile) и публикует `pnp-syslog:X.Y.Z` + `:latest`.
+
+## Отладка в VSCode
+
+GoLand Rust не поддерживает — используйте VSCode (или CLion/RustRover).
+
+1. Расширения: `rust-analyzer` и `CodeLLDB`.
+2. Скопируйте `.env.example` в `.env` и задайте `SYSLOG_KAFKA_BROKERS` (стенд test14 публикует `localhost:19092`) и `SYSLOG_STATE_PATH`.
+3. F5 по конфигурации «Debug syslog-agent» (`.vscode/launch.json`): предсборка `cargo build` и запуск под LLDB с env из `.env`.
